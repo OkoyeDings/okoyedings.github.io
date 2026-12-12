@@ -39,12 +39,12 @@ function place() {
   const w = innerWidth, h = innerHeight, small = w <= 900;
   panels.forEach((el, i) => {
     const p = i - current, away = Math.abs(p);
-    const angle = small ? p * Math.PI * 2 / 3 : Math.PI / 2 + p * Math.PI;
+    const angle = small ? p * Math.PI : Math.PI / 2 + p * Math.PI;
     const side = Math.sin(angle), depth = Math.cos(angle);
-    const x = side * w * (small ? 0.42 : 0.31);
-    const y = p * h * (small ? 0.56 : 0.66); // next pages wait below and climb to the centre
-    const scale = small ? 0.72 + 0.28 * depth : 0.9 + 0.1 * side + 0.12 * depth;
-    el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+    const x = side * w * (small ? 0.47 : 0.31);
+    const y = p * h * (small ? 0.36 : 0.66); // next pages wait below and climb to the centre
+    const scale = small ? 0.75 + 0.25 * depth : 0.9 + 0.1 * side + 0.12 * depth;
+    el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale}) ${small ? `perspective(900px) rotateY(${side * 50}deg)` : ''}`;
     el.style.zIndex = depth < -0.05 ? 0 : 2; // the model sits at 1
     el.style.opacity = Math.max(0, away < 1 ? 1 - away * (small ? 0.6 : 0.78) : (small ? 0.4 : 0.22) * (2 - away));
     el.style.visibility = away < 1.8 ? 'visible' : 'hidden';
@@ -84,7 +84,7 @@ let renderer, scene, camera, figure;
 function pose() {
   if (!figure) return;
   // [height looked at, camera distance]; phone views keep the head below the top edge
-  const views = innerWidth > 900 ? [[0.86, 3.6], [1.3, 2.3]] : [[0.47, 5.5], [1.02, 3.15]];
+  const views = innerWidth > 900 ? [[0.86, 3.6], [1.3, 2.3]] : [[0.82, 4.0], [1.2, 2.75]];
   const i = Math.floor(current), mix = current - i;
   const [y1, d1] = views[i % 2], [y2, d2] = views[(i + 1) % 2];
   const y = y1 + (y2 - y1) * mix, d = d1 + (d2 - d1) * mix;
