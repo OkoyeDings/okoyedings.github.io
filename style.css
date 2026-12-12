@@ -98,3 +98,18 @@ h1,h2,.panel p{text-shadow:0 0 6px #000,0 2px 12px #000,0 0 22px #000}
   .panel ul{justify-content:flex-start}
 }
 @media (max-width:900px){#model{opacity:.55}.halo{background:radial-gradient(ellipse 60% 55% at 50% 50%,#d4af3733,transparent 70%)}}
+
+/* ---- model in the centre, pages orbiting it ---- */
+#stage,#helix{display:contents}
+#model{z-index:1;opacity:1}
+.halo{background:radial-gradient(ellipse 24% 55% at 50% 50%,#d4af3733,transparent 70%)}
+.panel{position:fixed;left:50%;top:0;margin:0 0 0 -18vw;width:36vw;height:100vh;height:100dvh;padding:2rem 0 6.5rem;align-items:flex-start;text-align:left;will-change:transform}
+.panel ul{justify-content:flex-start}
+@media (max-width:900px){
+  .panel{top:auto;bottom:0;margin-left:-46vw;width:92vw;height:56vh;height:56dvh;padding:1rem 0 5.5rem;align-items:center;text-align:center;justify-content:flex-end;font-size:.82rem}
+  .panel ul{justify-content:center}
+  .panel h1{font-size:2rem}.panel h2{font-size:1.45rem}
+  .panel:not(#home)>p:nth-of-type(n+3),#contact>p:first-of-type{display:none}
+  #model{opacity:1}
+  .halo{background:radial-gradient(ellipse 55% 35% at 50% 30%,#d4af3733,transparent 70%)}
+}

@@ -33,20 +33,23 @@ const panels = [...helix.querySelectorAll('.panel')];
 const TURN = 28, PER = 10;
 document.getElementById('track').style.height = panels.length * 100 + 'vh';
 
-let Y, radius, current = 0, shown = -1, last = 0;
-function layout() {
-  radius = Math.max(500, innerWidth * 0.8);
-  Y = [0];
-  for (let i = 1; i < panels.length; i++) Y[i] = Y[i - 1] + innerHeight * (panels[i].querySelector('.shot') ? 0.98 : 0.62);
-  panels.forEach((el, i) => el.style.transform = `rotateY(${i * TURN}deg) translateY(${Y[i]}px) translateZ(${radius}px)`);
-  shown = -1;
+let current = 0, shown = -1, last = 0;
+// Each page orbits the model: the active one rests beside it, the others swing round the back
+function place() {
+  const w = innerWidth, h = innerHeight, small = w <= 900;
+  panels.forEach((el, i) => {
+    const p = i - current, away = Math.abs(p);
+    const angle = Math.PI / 2 + p * Math.PI, side = Math.sin(angle), depth = Math.cos(angle);
+    const x = small ? (side - 1) * w * 0.45 : side * w * 0.31;
+    const y = p * h * (small ? 0.42 : 0.66);
+    el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${0.9 + 0.1 * side + 0.12 * depth})`;
+    el.style.zIndex = depth < -0.05 ? 0 : 2; // the model sits at 1
+    el.style.opacity = Math.max(0, away < 1 ? 1 - away * 0.78 : 0.22 * (2 - away));
+    el.style.visibility = away < 1.8 ? 'visible' : 'hidden';
+    el.inert = away > 0.5;
+  });
 }
-
-// Height of any point along the spiral (t counts sections)
-function yAt(t) {
-  const i = Math.max(0, Math.min(Y.length - 2, Math.floor(t)));
-  return Y[i] + (t - i) * (Y[i + 1] - Y[i]);
-}
+function layout() { shown = -1; }
 
 // Stars
 const canvas = document.getElementById('stars'), ctx = canvas.getContext('2d');
@@ -58,46 +61,6 @@ function sky() {
     ctx.fillStyle = c;
     const py = ((y * canvas.height - current * r * 60) % canvas.height + canvas.height) % canvas.height;
     ctx.fillRect(x * canvas.width, py, r, r);
-  }
-}
-
-// Spider web spiral, projected with the same camera as the sections
-const web = document.getElementById('web'), pen = web.getContext('2d');
-const RINGS = [0.3, 0.48, 0.66, 0.82, 0.95];
-function point(t, ring) {
-  const a = (t - current) * TURN * Math.PI / 180, r = radius * ring;
-  const k = 1400 / (1400 - (r * Math.cos(a) - radius));
-  const y = yAt(t) - yAt(current) + innerHeight * 0.44;
-  return [innerWidth / 2 + r * Math.sin(a) * k, innerHeight / 2 + y * k, k];
-}
-function thread(from, to, sag) {
-  const [x1, y1, k] = from, [x2, y2] = to;
-  pen.globalAlpha = Math.max(0.08, Math.min(0.75, (k - 0.35) * 0.8));
-  pen.beginPath();
-  pen.moveTo(x1, y1);
-  pen.quadraticCurveTo((x1 + x2) / 2, (y1 + y2) / 2 + sag * k, x2, y2);
-  pen.stroke();
-}
-function drawWeb() {
-  if (web.width !== innerWidth || web.height !== innerHeight) { web.width = innerWidth; web.height = innerHeight; }
-  pen.clearRect(0, 0, web.width, web.height);
-  pen.strokeStyle = '#e9e4d4';
-  const step = 1 / 5, first = Math.floor((current - 2) / step), end = panels.length - 1;
-  for (let n = first; n <= first + 20; n++) {
-    const t = n * step;
-    if (t < -0.4 || t > end + 0.4) continue;
-    pen.lineWidth = 1.2;
-    thread(point(t, 0), point(t, 1), 0); // spoke from the centre
-    pen.lineWidth = 0.7;
-    RINGS.forEach(ring => {
-      thread(point(t, ring), point(t + step, ring), 14); // sagging silk
-      thread(point(t, ring), point(t + step, Math.min(1, ring + 0.18)), 4);
-    });
-    pen.lineWidth = 1.5;
-    thread(point(t, 1), point(t + step, 1), 0);
-    const [x, y, k] = point(t, 0.66);
-    pen.fillStyle = '#d4af37';
-    pen.fillRect(x - k, y - k, 3 * k, 3 * k); // dew drops
   }
 }
 
@@ -125,8 +88,8 @@ function pose() {
   const w = innerWidth, h = innerHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  if (w > 900) camera.setViewOffset(w, h, -w * 0.23, 0, w, h); // figure sits right of the text
-  else camera.clearViewOffset();
+  if (w > 900) camera.clearViewOffset();
+  else camera.setViewOffset(w, h, 0, h * 0.2, w, h); // lift the figure above the text
   camera.updateProjectionMatrix();
   camera.position.set(0, y, d);
   camera.lookAt(0, y, 0);
@@ -164,15 +127,8 @@ function frame(time) {
   if (Math.abs(target - current) < 0.0005) current = target;
   if (current !== shown) {
     shown = current;
-    helix.style.transform = `translateZ(${-radius}px) translateY(${-yAt(current)}px) rotateY(${-current * TURN}deg)`;
-    panels.forEach((el, i) => {
-      const away = Math.abs(i - current);
-      el.style.opacity = Math.max(0, (away < 1 ? 1 - away * 0.78 : 0.22 * (2 - away)));
-      el.style.visibility = away < 1.6 ? 'visible' : 'hidden';
-      el.inert = away > 0.5;
-    });
+    place();
     sky();
-    drawWeb();
     dock();
     pose();
     document.querySelectorAll('.planet').forEach(el => {
