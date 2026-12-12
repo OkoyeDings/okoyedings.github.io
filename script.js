@@ -10,17 +10,17 @@ const helix = document.getElementById('helix');
 const contact = document.getElementById('contact');
 
 const details = {
-  genlabs: 'A store where customers can browse pharmaceutical products from a phone or computer.',
-  jekwu: 'A system built to help keep track of stock and records in one place.',
-  carlos: 'A website that presents a gift delivery service and helps customers get in touch.',
-  dacqjudge: 'A portfolio that presents a public personality, their story and their work.',
-  spenagro: 'A website presenting agro produce to local and global buyers, with a products section and a waitlist.',
+  genlabs: 'A store where customers can browse pharmaceutical products from a phone or computer. Clear product pages help people find what they need quickly.',
+  jekwu: 'A system built to help keep track of stock and records in one place. It is meant to save time and reduce manual paperwork.',
+  carlos: 'A website that presents a gift delivery service and helps customers get in touch. The layout keeps the service easy to understand on any screen.',
+  dacqjudge: 'A portfolio that presents a public personality, their story and their work. It gives visitors one place to learn about them.',
+  spenagro: 'A website presenting agro produce to local and global buyers, with a products section and a waitlist. It speaks to manufacturers, retailers and importers.',
 };
 projects.forEach(([title, text, url, file], i) => {
   const el = document.createElement('section');
   el.className = 'panel';
   if (!i) el.id = 'work';
-  el.innerHTML = `<h2>${title}</h2><p><b>${text}</b></p><p>${details[file] || ''}</p><div class="shot"><span>${title}</span><img alt="Preview of ${title}" src="previews/${file}.jpg"></div><a class="btn" href="${url}" target="_blank" rel="noopener">Visit site</a>`;
+  el.innerHTML = `<h2>${title}</h2><p><b>${text}</b></p><p>${details[file] || ''}</p><div class="shot"><span>${title}</span><img alt="Preview of ${title}" src="previews/${file}.jpg"><a class="peek" href="${url}" target="_blank" rel="noopener" aria-label="Visit ${title}"><i class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Visit link</i></a></div>`;
   const img = el.querySelector('img');
   img.onerror = () => {
     img.onerror = () => img.remove();
@@ -33,12 +33,19 @@ const panels = [...helix.querySelectorAll('.panel')];
 const TURN = 28, PER = 10;
 document.getElementById('track').style.height = panels.length * 100 + 'vh';
 
-let RISE, radius, current = 0, shown = -1, last = 0;
+let Y, radius, current = 0, shown = -1, last = 0;
 function layout() {
   radius = Math.max(500, innerWidth * 0.8);
-  RISE = innerHeight * 0.74;
-  panels.forEach((el, i) => el.style.transform = `rotateY(${i * TURN}deg) translateY(${i * RISE}px) translateZ(${radius}px)`);
+  Y = [0];
+  for (let i = 1; i < panels.length; i++) Y[i] = Y[i - 1] + innerHeight * (panels[i].querySelector('.shot') ? 0.74 : 0.6);
+  panels.forEach((el, i) => el.style.transform = `rotateY(${i * TURN}deg) translateY(${Y[i]}px) translateZ(${radius}px)`);
   shown = -1;
+}
+
+// Height of any point along the spiral (t counts sections)
+function yAt(t) {
+  const i = Math.max(0, Math.min(Y.length - 2, Math.floor(t)));
+  return Y[i] + (t - i) * (Y[i + 1] - Y[i]);
 }
 
 // Stars
@@ -60,7 +67,7 @@ const RINGS = [0.3, 0.48, 0.66, 0.82, 0.95];
 function point(t, ring) {
   const a = (t - current) * TURN * Math.PI / 180, r = radius * ring;
   const k = 1400 / (1400 - (r * Math.cos(a) - radius));
-  const y = (t - current) * RISE + innerHeight * 0.44;
+  const y = yAt(t) - yAt(current) + innerHeight * 0.44;
   return [innerWidth / 2 + r * Math.sin(a) * k, innerHeight / 2 + y * k, k];
 }
 function thread(from, to, sag) {
@@ -96,6 +103,7 @@ function drawWeb() {
 
 // Slide the glass lens to the menu item for the section in view
 const tabs = [...document.querySelectorAll('[data-go]')];
+document.getElementById('dock').classList.add('glass');
 const lens = document.getElementById('lens');
 function dock() {
   const now = Math.round(current);
@@ -116,7 +124,7 @@ function frame(time) {
   if (Math.abs(target - current) < 0.0005) current = target;
   if (current !== shown) {
     shown = current;
-    helix.style.transform = `translateZ(${-radius}px) translateY(${-current * RISE}px) rotateY(${-current * TURN}deg)`;
+    helix.style.transform = `translateZ(${-radius}px) translateY(${-yAt(current)}px) rotateY(${-current * TURN}deg)`;
     panels.forEach((el, i) => {
       const away = Math.abs(i - current);
       el.style.opacity = Math.max(0, (away < 1 ? 1 - away * 0.78 : 0.22 * (2 - away)));
@@ -139,12 +147,14 @@ document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', 
   scrollTo({ top: i / (panels.length - 1) * (document.documentElement.scrollHeight - innerHeight), behavior: 'smooth' });
 }));
 
-const photo = document.getElementById('photo');
-photo.addEventListener('pointermove', e => {
-  const b = photo.getBoundingClientRect();
-  photo.style.transform = `perspective(700px) rotateY(${((e.clientX - b.left) / b.width - 0.5) * 18}deg) rotateX(${(0.5 - (e.clientY - b.top) / b.height) * 14}deg)`;
+// Light on the glass follows the pointer
+addEventListener('pointermove', e => {
+  const g = e.target.closest?.('.glass, .btn');
+  if (!g) return;
+  const b = g.getBoundingClientRect();
+  g.style.setProperty('--mx', `${(e.clientX - b.left) / b.width * 100}%`);
+  g.style.setProperty('--my', `${(e.clientY - b.top) / b.height * 100}%`);
 });
-photo.addEventListener('pointerleave', () => photo.style.transform = '');
 
 document.getElementById('form').addEventListener('submit', e => {
   e.preventDefault();
