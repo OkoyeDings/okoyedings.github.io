@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okoye Chimdindu Lawrence | Full stack web developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Exo+2:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<svg id="ship" viewBox="0 0 60 100" aria-hidden="true">
+  <path class="flame" d="M22 76 Q30 108 38 76Z" fill="#ffb347"/>
+  <path d="M30 2C45 18 46 50 41 76H19C14 50 15 18 30 2Z" fill="#dfe7ff"/>
+  <path d="M19 52 4 82l16-6zM41 52l15 30-16-6z" fill="#7b5cff"/>
+  <circle cx="30" cy="34" r="8" fill="#38e1ff"/>
+</svg>
+
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+
+<header id="home">
+  <h1>Okoye Chimdindu Lawrence</h1>
+  <p>Full stack web developer with 3 years of experience, building and shipping websites.</p>
+  <a class="btn" href="#projects">Climb my projects</a>
+</header>
+
+<section id="about">
+  <div class="holo" id="holo">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <div class="face" id="face">
+      <div class="bust" id="bust"><img src="cartoon.webp" alt="Cartoon portrait of Okoye Chimdindu Lawrence"></div>
+    </div>
+  </div>
+  <div>
+    <h2>About me</h2>
+    <p>I studied computer science at the Federal University of Technology Owerri (FUTO). I build websites from the interface to the server.</p>
+    <ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Node.js</li></ul>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="stage">
+    <h2>Sites I have worked on</h2>
+    <div id="helix"></div>
+    <p class="hint">Scroll to climb the staircase</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact me</h2>
+  <p><a href="mailto:okoyedindu@gmail.com">okoyedindu@gmail.com</a><br>
+  <a href="tel:+2349013547678">+234 901 354 7678</a><br>
+  <a href="https://wa.me/2349013547678" target="_blank" rel="noopener">Message me on WhatsApp</a></p>
+  <form id="form">
+    <input name="name" placeholder="Your name" aria-label="Your name" required>
+    <textarea name="msg" rows="5" placeholder="Your message" aria-label="Your message" required></textarea>
+    <button class="btn">Open email to send</button>
+  </form>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

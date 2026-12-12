@@ -1,0 +1,50 @@
+:root{--void:#070420;--nebula:#7b5cff;--ion:#38e1ff;--star:#e8ecff;--thrust:#ffb347}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(circle at 80% 15%,#3a1570 0,transparent 45%),radial-gradient(circle at 10% 70%,#0b3566 0,transparent 45%),var(--void) fixed;color:var(--star);font:300 1.1rem/1.6 "Exo 2",sans-serif}
+h1,h2,h3{font-family:"Chakra Petch",sans-serif;line-height:1.1}
+h1{font-size:clamp(2.4rem,7vw,5rem);max-width:14ch}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1rem}
+a{color:var(--ion)}
+#stars{position:fixed;inset:0;z-index:-1}
+#ship{position:fixed;right:3vw;top:0;width:clamp(30px,5vw,60px);pointer-events:none;z-index:5}
+.flame{animation:burn .25s infinite alternate;transform-origin:50% 76px}
+@keyframes burn{to{transform:scaleY(.65)}}
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:center;gap:1.5rem;padding:1rem;background:#070420cc;z-index:10}
+nav a{color:var(--star);text-decoration:none}
+header,#about,#contact{min-height:100vh;padding:6rem 8vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.2rem}
+.btn{background:var(--nebula);color:#fff;border:0;border-radius:40px;padding:.8rem 1.6rem;font:600 1rem "Chakra Petch",sans-serif;text-decoration:none;cursor:pointer}
+
+#about{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:5rem}
+#about>div:last-child{max-width:34rem}
+ul{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin-top:1rem}
+li{border:1px solid var(--ion);border-radius:30px;padding:.2rem .9rem}
+.holo{width:280px;height:340px;perspective:900px;position:relative}
+.face{position:absolute;inset:20px;border-radius:50% 50% 45% 45%;transform-style:preserve-3d;transition:transform .15s;box-shadow:0 0 50px var(--nebula),inset 0 0 30px var(--ion);display:grid;place-items:center;font:700 3rem "Chakra Petch",sans-serif}
+.face{background:radial-gradient(circle at 50% 35%,#3a2a8c,#140c3d 75%)}
+.bust{position:absolute;inset:0;border-radius:inherit;transform-style:preserve-3d;animation:sway 5s ease-in-out infinite alternate}
+.bust img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:inherit}
+@keyframes sway{from{transform:rotateY(-14deg)}to{transform:rotateY(14deg)}}
+.face.spin{animation:spin 1.6s ease-out}
+@keyframes spin{from{transform:rotateY(-360deg) scale(.5)}}
+.ring{position:absolute;left:-10px;right:-10px;top:130px;height:80px;border:2px solid var(--ion);border-radius:50%;animation:orbit 6s linear infinite}
+.r2{border-color:var(--thrust);animation-direction:reverse;animation-duration:9s}
+@keyframes orbit{from{transform:rotateZ(0) rotateX(72deg)}to{transform:rotateZ(360deg) rotateX(72deg)}}
+
+#projects{height:600vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1200px;text-align:center;padding-top:4rem}
+.stage h2{position:relative;z-index:3}
+.hint{position:absolute;bottom:1rem;width:100%}
+#helix{position:absolute;left:50%;top:48%;transform-style:preserve-3d}
+.card,.step{position:absolute;transform-style:preserve-3d}
+.card{width:min(320px,76vw);margin-left:calc(min(320px,76vw)/-2);margin-top:-130px;background:#140c3d;border:1px solid var(--nebula);border-radius:14px;overflow:hidden;color:var(--star);text-decoration:none;text-align:left;backface-visibility:hidden}
+.card .shot{height:180px;background:linear-gradient(135deg,var(--nebula),#0b3566)}
+.card img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card h3{padding:.8rem 1rem 0}
+.card p{padding:0 1rem .9rem;font-size:.95rem}
+.step{width:150px;height:56px;margin:-28px 0 0 -75px;background:linear-gradient(#38e1ff55,#7b5cff99);border:1px solid var(--ion)}
+
+form{display:grid;gap:.8rem;width:min(30rem,100%)}
+input,textarea{background:#140c3d;color:var(--star);border:1px solid var(--nebula);border-radius:10px;padding:.8rem;font:inherit}
+:focus-visible{outline:2px solid var(--thrust);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.flame,.face.spin,.bust{animation:none}}
