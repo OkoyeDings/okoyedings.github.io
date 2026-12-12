@@ -113,3 +113,7 @@ h1,h2,.panel p{text-shadow:0 0 6px #000,0 2px 12px #000,0 0 22px #000}
   #model{opacity:1}
   .halo{background:radial-gradient(ellipse 55% 35% at 50% 30%,#d4af3733,transparent 70%)}
 }
+@media (max-width:900px){
+  .panel{background:radial-gradient(ellipse 65% 50% at 50% 74%,#000d 45%,transparent 100%);height:50vh;height:50dvh}
+  .panel .shot{min-height:70px}
+}
