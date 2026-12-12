@@ -85,3 +85,16 @@ nav#dock{position:fixed}
 .btn{color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 #lens{background:linear-gradient(160deg,#ffffff4d,#ffffff0f 45%,#ffffff26)}
 input,textarea{background:linear-gradient(115deg,#ffffff1f,#ffffff08 40%,#ffffff14);box-shadow:inset 0 1px 1px #ffffff66}
+
+/* ---- 3D model behind every page ---- */
+#about::before{display:none}
+#about{justify-content:center}
+#model{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.halo{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 22% 55% at 73% 50%,#d4af3740,transparent 70%)}
+#loading{position:fixed;left:50%;top:12px;transform:translateX(-50%);font-size:.85rem;color:#d4af37;text-align:center;width:90vw}
+h1,h2,.panel p{text-shadow:0 0 6px #000,0 2px 12px #000,0 0 22px #000}
+@media (min-width:901px){
+  .panel{align-items:flex-start;text-align:left;padding-right:50vw}
+  .panel ul{justify-content:flex-start}
+}
+@media (max-width:900px){#model{opacity:.55}.halo{background:radial-gradient(ellipse 60% 55% at 50% 50%,#d4af3733,transparent 70%)}}

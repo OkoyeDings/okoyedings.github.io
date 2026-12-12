@@ -37,7 +37,7 @@ let Y, radius, current = 0, shown = -1, last = 0;
 function layout() {
   radius = Math.max(500, innerWidth * 0.8);
   Y = [0];
-  for (let i = 1; i < panels.length; i++) Y[i] = Y[i - 1] + innerHeight * (panels[i].querySelector('.shot') ? 0.74 : 0.6);
+  for (let i = 1; i < panels.length; i++) Y[i] = Y[i - 1] + innerHeight * (panels[i].querySelector('.shot') ? 0.98 : 0.62);
   panels.forEach((el, i) => el.style.transform = `rotateY(${i * TURN}deg) translateY(${Y[i]}px) translateZ(${radius}px)`);
   shown = -1;
 }
@@ -114,6 +114,46 @@ function dock() {
   lens.style.transform = `translateX(${active.offsetLeft}px)`;
 }
 
+// 3D model: turns 60° per section and moves between full-body and close-up views
+let renderer, scene, camera, figure;
+function pose() {
+  if (!figure) return;
+  const views = [[0.86, 3.6], [1.3, 2.3]]; // [height looked at, camera distance]
+  const i = Math.floor(current), mix = current - i;
+  const [y1, d1] = views[i % 2], [y2, d2] = views[(i + 1) % 2];
+  const y = y1 + (y2 - y1) * mix, d = d1 + (d2 - d1) * mix;
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  if (w > 900) camera.setViewOffset(w, h, -w * 0.23, 0, w, h); // figure sits right of the text
+  else camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+  camera.position.set(0, y, d);
+  camera.lookAt(0, y, 0);
+  figure.rotation.y = current * Math.PI / 3;
+  renderer.render(scene, camera);
+}
+const note = document.getElementById('loading');
+try {
+  renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('model'), alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(30, 1, 0.1, 20);
+  const skin = new THREE.TextureLoader().load('model.jpg', () => pose());
+  skin.flipY = false;
+  new THREE.GLTFLoader().load('model.glb', gltf => {
+    figure = gltf.scene;
+    figure.traverse(o => { if (o.isMesh) o.material = new THREE.MeshBasicMaterial({ map: skin, side: THREE.DoubleSide }); });
+    scene.add(figure);
+    note.remove();
+    pose();
+  }, e => note.textContent = `Loading 3D model… ${Math.round(e.loaded / 1048576 * 10) / 10} MB`,
+  () => note.textContent = 'The 3D model loads on the live site or a local server, not from a double-clicked file.');
+} catch (err) {
+  note.textContent = 'The 3D model could not be shown in this browser.';
+}
+addEventListener('resize', pose);
+
 // Ease toward the scroll position every frame for smooth motion
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 function frame(time) {
@@ -134,6 +174,7 @@ function frame(time) {
     sky();
     drawWeb();
     dock();
+    pose();
     document.querySelectorAll('.planet').forEach(el => {
       const { x, y, s } = el.dataset;
       el.style.transform = `translate3d(${+x + Math.sin(current * 0.7 + +y) * 5}vw, ${+y + current * s}vh, 0) rotate(${current * 2}deg)`;
