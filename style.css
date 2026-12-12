@@ -1,62 +1,68 @@
-:root{--void:#070420;--nebula:#7b5cff;--ion:#38e1ff;--star:#e8ecff;--thrust:#ffb347}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:radial-gradient(circle at 80% 15%,#3a1570 0,transparent 45%),radial-gradient(circle at 10% 70%,#0b3566 0,transparent 45%),var(--void) fixed;color:var(--star);font:300 1.1rem/1.6 "Exo 2",sans-serif}
-h1,h2,h3{font-family:"Chakra Petch",sans-serif;line-height:1.1}
-h1{font-size:clamp(2.4rem,7vw,5rem);max-width:14ch}
-h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1rem}
-a{color:var(--ion)}
+body{background:#070318;color:#f7f5ff;font:300 clamp(.95rem,2.1vh,1.15rem)/1.55 -apple-system,BlinkMacSystemFont,Inter,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 15% 20%,#ff2d7555,transparent 45%),radial-gradient(circle at 85% 30%,#00c2ff55,transparent 45%),radial-gradient(circle at 50% 95%,#8b3dff66,transparent 55%)}
 #stars{position:fixed;inset:0;z-index:-1}
-#ship{position:fixed;right:3vw;top:0;width:clamp(30px,5vw,60px);pointer-events:none;z-index:5}
-.flame{animation:burn .25s infinite alternate;transform-origin:50% 76px}
-@keyframes burn{to{transform:scaleY(.65)}}
-nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:center;gap:1.5rem;padding:1rem;background:#070420cc;z-index:10}
-nav a{color:var(--star);text-decoration:none}
-header,#about,#contact{min-height:100vh;padding:6rem 8vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.2rem}
-.btn{background:var(--nebula);color:#fff;border:0;border-radius:40px;padding:.8rem 1.6rem;font:600 1rem "Chakra Petch",sans-serif;text-decoration:none;cursor:pointer}
+.beam{position:fixed;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:linear-gradient(#00e5ff,#8b3dff,#ff2d75,#ffb300);box-shadow:0 0 40px 10px #8b3dff88;z-index:-1}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem;padding:.7rem;background:#07031899;backdrop-filter:blur(18px)}
+button{font:inherit;cursor:pointer;color:#fff;background:none;border:0;padding:.2rem .7rem}
+#stage{position:fixed;inset:0;perspective:1400px;overflow:hidden}
+#helix{position:absolute;left:50%;top:52%;transform-style:preserve-3d;will-change:transform}
+.panel{position:absolute;width:min(560px,90vw);height:min(600px,82vh);margin:calc(min(600px,82vh)/-2) 0 0 calc(min(560px,90vw)/-2);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.8rem;padding:1.4rem;border-radius:32px;backface-visibility:hidden;border:2px solid transparent;background:linear-gradient(160deg,#1b1147f2,#0a0620f2) padding-box,linear-gradient(135deg,#00e5ff,#8b3dff,#ff2d75,#ffb300) border-box;box-shadow:0 30px 80px #000a}
+h1,h2{line-height:1.08;letter-spacing:-.035em;background:linear-gradient(90deg,#00e5ff,#c77dff,#ff6aa2,#ffc14d);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em}
+h1{font-size:clamp(2.2rem,8vh,4.2rem)}h2{font-size:clamp(1.6rem,5vh,2.8rem)}
+a{color:#5ee7ff}b{color:#ffc14d;font-weight:500}
+ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;list-style:none}
+li{padding:.2rem .9rem;border-radius:30px;background:linear-gradient(90deg,#8b3dff,#ff2d75)}
+.photo{height:min(300px,40vh);aspect-ratio:3/4;flex:none;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#00c2ff,#8b3dff,#ff2d75);box-shadow:0 0 0 3px #fff6,0 20px 60px #8b3dffaa;transition:transform .35s ease-out}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.shot{width:100%;flex:1;min-height:0;position:relative;display:grid;place-items:center;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#8b3dff,#0b3566)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.btn{background:linear-gradient(90deg,#00b7ff,#8b3dff,#ff2d75);border-radius:40px;padding:.6rem 1.4rem;text-decoration:none;color:#fff;font-weight:500}
+form{display:grid;gap:.5rem;width:100%}
+input,textarea{font:inherit;color:#fff;background:#ffffff12;border:1px solid #ffffff44;border-radius:12px;padding:.5rem .8rem}
+.step{position:absolute;backface-visibility:visible}
+:focus-visible{outline:2px solid #ffc14d;outline-offset:3px}
 
-#about{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:5rem}
-#about>div:last-child{max-width:34rem}
-ul{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin-top:1rem}
-li{border:1px solid var(--ion);border-radius:30px;padding:.2rem .9rem}
-.holo{width:280px;height:340px;perspective:900px;position:relative}
-.face{position:absolute;inset:20px;border-radius:50% 50% 45% 45%;transform-style:preserve-3d;transition:transform .15s;box-shadow:0 0 50px var(--nebula),inset 0 0 30px var(--ion);display:grid;place-items:center;font:700 3rem "Chakra Petch",sans-serif}
-.face{background:radial-gradient(circle at 50% 35%,#3a2a8c,#140c3d 75%)}
-.bust{position:absolute;inset:0;border-radius:inherit;transform-style:preserve-3d;animation:sway 5s ease-in-out infinite alternate}
-.bust img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:inherit}
-@keyframes sway{from{transform:rotateY(-14deg)}to{transform:rotateY(14deg)}}
-.face.spin{animation:spin 1.6s ease-out}
-@keyframes spin{from{transform:rotateY(-360deg) scale(.5)}}
-.ring{position:absolute;left:-10px;right:-10px;top:130px;height:80px;border:2px solid var(--ion);border-radius:50%;animation:orbit 6s linear infinite}
-.r2{border-color:var(--thrust);animation-direction:reverse;animation-duration:9s}
-@keyframes orbit{from{transform:rotateZ(0) rotateX(72deg)}to{transform:rotateZ(360deg) rotateX(72deg)}}
+/* ---- black and gold, full-screen sections ---- */
+body{background:#000;color:#f5f1e6}
+body::before{display:none}
+.panel{width:100vw;height:100vh;height:100dvh;margin:-50vh 0 0 -50vw;margin-top:-50dvh;padding:4.5rem 6vw 2rem;border:0;border-radius:0;background:none;box-shadow:none}
+#helix{top:50%}
+.panel>p,.panel>form{max-width:620px}
+h1,h2{background:none;color:#d4af37}
+h1{font-size:clamp(2.6rem,11vh,6.5rem);max-width:14ch}
+a,b{color:#d4af37}
+li{background:none;border:1px solid #d4af37}
+.photo{background:radial-gradient(circle at 50% 30%,#3a3218,#000 80%);box-shadow:0 20px 70px #d4af3744}
+.shot{max-width:900px;background:#111}
+.btn{background:#d4af37;color:#000}
+input,textarea{background:#111;border:1px solid #d4af3755}
+:focus-visible{outline-color:#d4af37}
+.planet{position:fixed;left:0;top:0;z-index:-1;border-radius:50%;pointer-events:none;will-change:transform;width:220px;height:220px;background:radial-gradient(circle at 32% 30%,#f7e3a1,#a8842a 35%,#2a2008 65%,#050401)}
+.planet.small{width:80px;height:80px}
+.planet.big{width:340px;height:340px;opacity:.7}
+.planet.far{filter:brightness(.6)}
+.saturn{width:160px;height:160px}
+.saturn::after{content:"";position:absolute;left:-50%;right:-50%;top:35%;bottom:35%;border:8px solid #d4af3799;border-radius:50%;transform:rotate(-18deg)}
+@media (max-width:700px){.planet{scale:.55}}
 
-#projects{height:600vh}
-.stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1200px;text-align:center;padding-top:4rem}
-.stage h2{position:relative;z-index:3}
-.hint{position:absolute;bottom:1rem;width:100%}
-#helix{position:absolute;left:50%;top:48%;transform-style:preserve-3d}
-.card,.step{position:absolute;transform-style:preserve-3d}
-.card{width:min(320px,76vw);margin-left:calc(min(320px,76vw)/-2);margin-top:-130px;background:#140c3d;border:1px solid var(--nebula);border-radius:14px;overflow:hidden;color:var(--star);text-decoration:none;text-align:left;backface-visibility:hidden}
-.card .shot{height:180px;background:linear-gradient(135deg,var(--nebula),#0b3566)}
-.card img{width:100%;height:100%;object-fit:cover;object-position:top}
-.card h3{padding:.8rem 1rem 0}
-.card p{padding:0 1rem .9rem;font-size:.95rem}
-.step{width:150px;height:56px;margin:-28px 0 0 -75px;background:linear-gradient(#38e1ff55,#7b5cff99);border:1px solid var(--ion)}
+/* ---- lifelike sky and web ---- */
+body::before{display:block;content:"";position:fixed;inset:-4%;z-index:-2;background:url(galaxy.webp) center/cover;animation:drift 90s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.07) rotate(2deg)}}
+#stars{opacity:.6}
+#web{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.planet,.planet.small,.planet.big,.planet.far{background:none;border-radius:0;height:auto}
+.planet{width:240px}.planet.small{width:100px}.planet.big{width:400px;opacity:.9}.planet.mid{width:340px}.planet.far{filter:brightness(.7)}
+h1,h2,.panel p{text-shadow:0 2px 14px #000,0 0 4px #000}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
 
-form{display:grid;gap:.8rem;width:min(30rem,100%)}
-input,textarea{background:#140c3d;color:var(--star);border:1px solid var(--nebula);border-radius:10px;padding:.8rem;font:inherit}
-:focus-visible{outline:2px solid var(--thrust);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.flame,.face.spin,.bust{animation:none}}
-
-/* ---- texture layer ---- */
-body::after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.14;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-.nebula{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:screen;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005' numOctaves='6' seed='7'/%3E%3CfeColorMatrix values='1.6 0 0 0 -.55 0 .6 0 0 -.25 0 0 2 0 -.5 0 0 0 1.8 -.6'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23f)'/%3E%3C/svg%3E") center/cover}
-.planet{position:fixed;z-index:-1;border-radius:50%;pointer-events:none;box-shadow:inset -40px -30px 60px #000c,0 0 60px #7b5cff88}
-.p1{width:340px;height:340px;right:-90px;top:12vh;background:repeating-linear-gradient(165deg,#c9653b 0 18px,#f2b377 22px 34px,#8d3f4f 40px 62px)}
-.p2{width:170px;height:170px;left:-40px;bottom:8vh;background:radial-gradient(circle at 30% 35%,#0005 0 12px,transparent 14px),radial-gradient(circle at 65% 60%,#0005 0 22px,transparent 24px),radial-gradient(circle at 55% 22%,#0004 0 9px,transparent 11px),#7f93c9}
-.step{background:radial-gradient(circle,#dfe7ff 1.5px,transparent 2px) 0 0/12px 12px,repeating-linear-gradient(90deg,#3c4670 0 3px,#59659a 3px 6px);border:2px solid var(--ion);box-shadow:0 0 18px #38e1ff99,inset 0 0 14px #000}
-.card{border:2px solid var(--ion);box-shadow:0 0 30px #7b5cffaa;background:repeating-linear-gradient(0deg,#ffffff0a 0 1px,transparent 1px 4px),linear-gradient(160deg,#241663,#0c0828)}
-h1,h2{text-shadow:0 0 24px #7b5cff,3px 3px 0 #000}
-.btn{box-shadow:0 0 24px #7b5cff}
-@media (max-width:700px){.p1{width:200px;height:200px}.planet{opacity:.6}}
+/* ---- liquid glass dock ---- */
+nav#dock{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);display:flex;flex-wrap:nowrap;gap:0;width:min(470px,95vw);padding:6px;border-radius:999px;border:1px solid #ffffff38;background:linear-gradient(180deg,#ffffff24,#ffffff0a);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 1px #ffffff80,inset 0 -1px 1px #ffffff26,0 12px 40px #000a}
+#dock button{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:.7rem;font-weight:500;border-radius:999px;color:#ffffffb8}
+#dock button.on{color:#f2cd5c}
+#dock svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#lens{position:absolute;left:0;top:6px;bottom:6px;border-radius:999px;background:#ffffff1f;box-shadow:inset 0 1px 1px #ffffff99,inset 0 -2px 6px #ffffff26;transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .3s}
+.panel{justify-content:center;padding:1.5rem 6vw 6.5rem;gap:.6rem;font-size:clamp(.85rem,1.9vh,1.1rem)}
+.photo{height:min(260px,30vh)}
+.shot{min-height:90px}
+@media (prefers-reduced-motion:reduce){#lens{transition:none}}

@@ -1,117 +1,156 @@
-// Edit this list to add more sites: [title, description, url]
-const projects = [
-  ['Lotte Global Log', 'Shipping website', 'https://lottegloballog.com/'],
-  ['Genlabs', 'Pharmaceutical store', 'http://genlabs.tr/'],
-  ['Stock manager', 'Stock management system', 'http://genlabs.tr/'],
-  ['Carlos Delivery Express', 'Gift delivery website', 'https://carlosdeliveryexpress.com/'],
-  ['Dacq Judge', 'Celebrity portfolio website', 'http://dacqjudge.com/'],
-  ['Spenagro', 'Agricultural website', 'https://www.spenagro.com/'],
+const projects = [ // [title, description, url, screenshot name in previews/]
+  ['Lotte Global Log', 'Shipping website', 'https://lottegloballog.com/', 'lotte'],
+  ['Genlabs', 'Pharmaceutical store', 'http://genlabs.tr/', 'genlabs'],
+  ['Jekwu’s Luxury Fashion', 'Stock management system', 'https://jekwusluxuryfashion.com/', 'jekwu'],
+  ['Carlos Delivery Express', 'Gift delivery website', 'https://carlosdeliveryexpress.com/', 'carlos'],
+  ['Dacq Judge', 'Celebrity portfolio website', 'http://dacqjudge.com/', 'dacqjudge'],
+  ['Spenagro', 'Agricultural website', 'https://www.spenagro.com/', 'spenagro'],
 ];
-
-const TURN = 72, RISE = 170, STEPS = 4; // 6 cards x 72° = a full 360° climb
 const helix = document.getElementById('helix');
-const section = document.getElementById('projects');
-let radius = 0;
+const contact = document.getElementById('contact');
 
-function add(el, angle, y) {
-  el.dataset.a = angle;
-  el.dataset.y = y;
-  helix.appendChild(el);
-}
-
-projects.forEach(([title, text, url], i) => {
-  const card = document.createElement('a');
-  card.className = 'card';
-  card.href = url;
-  card.target = '_blank';
-  card.rel = 'noopener';
-  card.innerHTML = `<div class="shot"><img alt="Preview of ${title}" loading="lazy"
-    src="https://image.thum.io/get/width/700/crop/600/${url}" onerror="this.remove()"></div>
-    <h3>${title}</h3><p>${text}</p>`;
-  add(card, i * TURN, i * RISE);
+const details = {
+  genlabs: 'A store where customers can browse pharmaceutical products from a phone or computer.',
+  jekwu: 'A system built to help keep track of stock and records in one place.',
+  carlos: 'A website that presents a gift delivery service and helps customers get in touch.',
+  dacqjudge: 'A portfolio that presents a public personality, their story and their work.',
+  spenagro: 'A website presenting agro produce to local and global buyers, with a products section and a waitlist.',
+};
+projects.forEach(([title, text, url, file], i) => {
+  const el = document.createElement('section');
+  el.className = 'panel';
+  if (!i) el.id = 'work';
+  el.innerHTML = `<h2>${title}</h2><p><b>${text}</b></p><p>${details[file] || ''}</p><div class="shot"><span>${title}</span><img alt="Preview of ${title}" src="previews/${file}.jpg"></div><a class="btn" href="${url}" target="_blank" rel="noopener">Visit site</a>`;
+  const img = el.querySelector('img');
+  img.onerror = () => {
+    img.onerror = () => img.remove();
+    img.src = `https://image.thum.io/get/wait/12/width/900/crop/700/noanimate/${url}`;
+  };
+  helix.insertBefore(el, contact);
 });
 
-for (let s = -STEPS; s < projects.length * STEPS; s++) {
-  const step = document.createElement('div');
-  step.className = 'step';
-  add(step, s * TURN / STEPS, s * RISE / STEPS);
-}
+const panels = [...helix.querySelectorAll('.panel')];
+const TURN = 28, PER = 10;
+document.getElementById('track').style.height = panels.length * 100 + 'vh';
 
+let RISE, radius, current = 0, shown = -1, last = 0;
 function layout() {
-  radius = Math.min(430, innerWidth * 0.55);
-  for (const el of helix.children) {
-    const isStep = el.className === 'step';
-    el.style.transform = `rotateY(${el.dataset.a}deg) translateY(${+el.dataset.y + (isStep ? 165 : 0)}px) ` +
-      `translateZ(${isStep ? radius * 0.8 : radius}px)` + (isStep ? ' rotateX(90deg)' : '');
-  }
-  update();
+  radius = Math.max(500, innerWidth * 0.8);
+  RISE = innerHeight * 0.74;
+  panels.forEach((el, i) => el.style.transform = `rotateY(${i * TURN}deg) translateY(${i * RISE}px) translateZ(${radius}px)`);
+  shown = -1;
 }
 
-function update() {
-  const p = Math.min(1, Math.max(0, (scrollY - section.offsetTop) / (section.offsetHeight - innerHeight)));
-  const turned = p * (projects.length - 1) * TURN;
-  const height = p * (projects.length - 1) * RISE;
-  helix.style.transform = `translateZ(${-radius}px) translateY(${-height}px) rotateY(${-turned}deg)`;
-  for (const el of helix.children) {
-    const away = Math.abs(el.dataset.a - turned);
-    el.style.opacity = Math.max(0, 1 - away / 260);
-    if (el.className === 'card') el.style.pointerEvents = away < 36 ? 'auto' : 'none';
+// Stars
+const canvas = document.getElementById('stars'), ctx = canvas.getContext('2d');
+const stars = Array.from({ length: 220 }, (_, i) => [Math.random(), Math.random(), Math.random() * 1.6 + 0.4, ['#fff', '#fff', '#fff', '#d4af37'][i % 4]]);
+function sky() {
+  if (canvas.width !== innerWidth || canvas.height !== innerHeight) { canvas.width = innerWidth; canvas.height = innerHeight; }
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (const [x, y, r, c] of stars) {
+    ctx.fillStyle = c;
+    const py = ((y * canvas.height - current * r * 60) % canvas.height + canvas.height) % canvas.height;
+    ctx.fillRect(x * canvas.width, py, r, r);
   }
-  const total = scrollY / (document.body.scrollHeight - innerHeight);
-  document.getElementById('ship').style.transform =
-    `translate(${Math.sin(total * 12) * 20}px, ${80 + total * (innerHeight - 220)}px) rotate(180deg)`;
 }
 
-// Keyboard users: focusing a card scrolls the staircase to it
-[...helix.querySelectorAll('.card')].forEach((card, i) => card.addEventListener('focus', () => {
-  if (!card.matches(':focus-visible')) return;
-  scrollTo(0, section.offsetTop + i / (projects.length - 1) * (section.offsetHeight - innerHeight));
+// Spider web spiral, projected with the same camera as the sections
+const web = document.getElementById('web'), pen = web.getContext('2d');
+const RINGS = [0.3, 0.48, 0.66, 0.82, 0.95];
+function point(t, ring) {
+  const a = (t - current) * TURN * Math.PI / 180, r = radius * ring;
+  const k = 1400 / (1400 - (r * Math.cos(a) - radius));
+  const y = (t - current) * RISE + innerHeight * 0.44;
+  return [innerWidth / 2 + r * Math.sin(a) * k, innerHeight / 2 + y * k, k];
+}
+function thread(from, to, sag) {
+  const [x1, y1, k] = from, [x2, y2] = to;
+  pen.globalAlpha = Math.max(0.08, Math.min(0.75, (k - 0.35) * 0.8));
+  pen.beginPath();
+  pen.moveTo(x1, y1);
+  pen.quadraticCurveTo((x1 + x2) / 2, (y1 + y2) / 2 + sag * k, x2, y2);
+  pen.stroke();
+}
+function drawWeb() {
+  if (web.width !== innerWidth || web.height !== innerHeight) { web.width = innerWidth; web.height = innerHeight; }
+  pen.clearRect(0, 0, web.width, web.height);
+  pen.strokeStyle = '#e9e4d4';
+  const step = 1 / 5, first = Math.floor((current - 2) / step), end = panels.length - 1;
+  for (let n = first; n <= first + 20; n++) {
+    const t = n * step;
+    if (t < -0.4 || t > end + 0.4) continue;
+    pen.lineWidth = 1.2;
+    thread(point(t, 0), point(t, 1), 0); // spoke from the centre
+    pen.lineWidth = 0.7;
+    RINGS.forEach(ring => {
+      thread(point(t, ring), point(t + step, ring), 14); // sagging silk
+      thread(point(t, ring), point(t + step, Math.min(1, ring + 0.18)), 4);
+    });
+    pen.lineWidth = 1.5;
+    thread(point(t, 1), point(t + step, 1), 0);
+    const [x, y, k] = point(t, 0.66);
+    pen.fillStyle = '#d4af37';
+    pen.fillRect(x - k, y - k, 3 * k, 3 * k); // dew drops
+  }
+}
+
+// Slide the glass lens to the menu item for the section in view
+const tabs = [...document.querySelectorAll('[data-go]')];
+const lens = document.getElementById('lens');
+function dock() {
+  const now = Math.round(current);
+  let active = tabs[0];
+  tabs.forEach(t => { if (panels.findIndex(p => p.id === t.dataset.go) <= now) active = t; });
+  tabs.forEach(t => t.classList.toggle('on', t === active));
+  lens.style.width = active.offsetWidth + 'px';
+  lens.style.transform = `translateX(${active.offsetLeft}px)`;
+}
+
+// Ease toward the scroll position every frame for smooth motion
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+function frame(time) {
+  const dt = Math.min(50, time - last);
+  last = time;
+  const target = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * (panels.length - 1);
+  current += (target - current) * (calm.matches ? 1 : 1 - Math.exp(-dt / 140));
+  if (Math.abs(target - current) < 0.0005) current = target;
+  if (current !== shown) {
+    shown = current;
+    helix.style.transform = `translateZ(${-radius}px) translateY(${-current * RISE}px) rotateY(${-current * TURN}deg)`;
+    panels.forEach((el, i) => {
+      const away = Math.abs(i - current);
+      el.style.opacity = Math.max(0, (away < 1 ? 1 - away * 0.78 : 0.22 * (2 - away)));
+      el.style.visibility = away < 1.6 ? 'visible' : 'hidden';
+      el.inert = away > 0.5;
+    });
+    sky();
+    drawWeb();
+    dock();
+    document.querySelectorAll('.planet').forEach(el => {
+      const { x, y, s } = el.dataset;
+      el.style.transform = `translate3d(${+x + Math.sin(current * 0.7 + +y) * 5}vw, ${+y + current * s}vh, 0) rotate(${current * 2}deg)`;
+    });
+  }
+  requestAnimationFrame(frame);
+}
+
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+  const i = panels.findIndex(p => p.id === b.dataset.go);
+  scrollTo({ top: i / (panels.length - 1) * (document.documentElement.scrollHeight - innerHeight), behavior: 'smooth' });
 }));
 
-// Galaxy background
-const canvas = document.getElementById('stars');
-const ctx = canvas.getContext('2d');
-const stars = Array.from({ length: 250 }, () => [Math.random(), Math.random(), Math.random() * 1.6 + 0.3]);
-function drawStars() {
-  canvas.width = innerWidth;
-  canvas.height = innerHeight;
-  ctx.fillStyle = '#e8ecff';
-  for (const [x, y, r] of stars) {
-    ctx.beginPath();
-    ctx.arc(x * canvas.width, (((y * canvas.height - scrollY * r * 0.2) % canvas.height) + canvas.height) % canvas.height, r, 0, 7);
-    ctx.fill();
-  }
-}
-
-// 3D face: spins in when About appears, then follows the pointer
-const face = document.getElementById('face');
-const holo = document.getElementById('holo');
-new IntersectionObserver(([e]) => face.classList.toggle('spin', e.isIntersecting), { threshold: 0.6 }).observe(holo);
-holo.addEventListener('pointermove', e => {
-  const b = holo.getBoundingClientRect();
-  face.style.transform = `rotateY(${((e.clientX - b.left) / b.width - 0.5) * 50}deg) rotateX(${(0.5 - (e.clientY - b.top) / b.height) * 40}deg)`;
+const photo = document.getElementById('photo');
+photo.addEventListener('pointermove', e => {
+  const b = photo.getBoundingClientRect();
+  photo.style.transform = `perspective(700px) rotateY(${((e.clientX - b.left) / b.width - 0.5) * 18}deg) rotateX(${(0.5 - (e.clientY - b.top) / b.height) * 14}deg)`;
 });
-holo.addEventListener('pointerleave', () => (face.style.transform = ''));
-
-// Stack shrinking slices of the portrait toward the viewer so the face bulges out in 3D
-const bust = document.getElementById('bust');
-for (let i = 1; i <= 10; i++) {
-  const slice = bust.firstElementChild.cloneNode();
-  const size = 1 - i * 0.065;
-  const mask = `radial-gradient(ellipse ${42 * size}% ${36 * size}% at 51% 41%, #000 75%, transparent 100%)`;
-  slice.alt = '';
-  slice.style.maskImage = slice.style.webkitMaskImage = mask;
-  slice.style.transform = `translateZ(${i * 4}px) scale(${(900 - i * 4) / 900})`;
-  bust.appendChild(slice);
-}
+photo.addEventListener('pointerleave', () => photo.style.transform = '');
 
 document.getElementById('form').addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);
   location.href = `mailto:okoyedindu@gmail.com?subject=${encodeURIComponent('Portfolio message from ' + f.get('name'))}&body=${encodeURIComponent(f.get('msg'))}`;
 });
-
-addEventListener('scroll', () => { update(); drawStars(); }, { passive: true });
-addEventListener('resize', () => { layout(); drawStars(); });
+addEventListener('resize', () => { layout(); sky(); });
 layout();
-drawStars();
+requestAnimationFrame(frame);
