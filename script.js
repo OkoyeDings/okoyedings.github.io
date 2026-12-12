@@ -42,7 +42,7 @@ function place() {
     const angle = small ? p * Math.PI * 2 / 3 : Math.PI / 2 + p * Math.PI;
     const side = Math.sin(angle), depth = Math.cos(angle);
     const x = side * w * (small ? 0.42 : 0.31);
-    const y = small ? -(1 - depth) * h * 0.2 : p * h * 0.66; // phones: rise while passing behind
+    const y = p * h * (small ? 0.56 : 0.66); // next pages wait below and climb to the centre
     const scale = small ? 0.72 + 0.28 * depth : 0.9 + 0.1 * side + 0.12 * depth;
     el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
     el.style.zIndex = depth < -0.05 ? 0 : 2; // the model sits at 1
