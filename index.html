@@ -1,26 +1,632 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Okoye Chimdindu Lawrence | Full stack web developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
-<canvas id="stars" aria-hidden="true"></canvas>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Okoye Chimdindu Lawrence — Full Stack Web Developer</title>
+  <meta name="description" content="Interactive 3D orbital and editorial portfolio of Okoye Chimdindu Lawrence — full stack web developer based in Nigeria building online stores, business systems, delivery websites, and brand sites.">
+  <meta name="theme-color" content="#010102">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-mode="3d">
+  <a class="skip-link" href="#orbit-stage">Skip to content</a>
 
-<nav id="dock"><span id="lens"></span><button data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</button><button data-go="about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 15-5 16 0"/></svg>About</button><button data-go="services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Services</button><button data-go="work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg>Projects</button><button data-go="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Contact</button></nav>
-<img class="planet mid" src="saturn.webp" alt="" data-x="68" data-y="6" data-s="-22"><img class="planet big" src="earth.webp" alt="" data-x="-12" data-y="68" data-s="-15"><img class="planet small" src="moon.webp" alt="" data-x="10" data-y="150" data-s="-33"><img class="planet big far" src="jupiter.webp" alt="" data-x="72" data-y="235" data-s="-24"><img class="planet small" src="earth.webp" alt="" data-x="84" data-y="330" data-s="-30">
-<div class="halo" aria-hidden="true"></div>
-<canvas id="model" role="img" aria-label="3D model of Okoye Chimdindu Lawrence"></canvas>
-<p id="loading">Loading 3D model…</p>
-<main id="stage"><div id="helix">
-<section class="panel" id="home"><h1>Okoye Chimdindu Lawrence</h1><p>Full stack web developer. Scroll down and climb through my story.</p><p>I turn ideas into working websites, from the first sketch of a page to the server that powers it. Here you will find who I am, what I studied, what I build and the projects I have worked on.</p><p>My work covers online stores, business systems, delivery websites and brand sites, using HTML, CSS, JavaScript, PHP and Node.js.</p></section>
-<section class="panel" id="about"><h2>About me</h2><p>I am a web developer based in Nigeria. I enjoy taking an idea from a blank page to a live website.</p><p>For me a good website is easy to understand, comfortable on a phone and useful to the people who visit it and the people who run it.</p><p>I like seeing a project through from start to finish. That means thinking about how a visitor finds what they need, how the owner manages the content, and how the site behaves when something goes wrong.</p></section>
-<section class="panel"><h2>My education</h2><p>I studied computer science at the Federal University of Technology Owerri (FUTO), which grounded me in how software and the web work.</p><p>My course gave me a foundation in programming and problem solving. I have carried that into web development, where each project is a new problem to break down and solve.</p><p>Studying computer science taught me to understand why something works, which helps when I am debugging a problem or learning a new tool.</p></section>
-<section class="panel"><h2>3 years of building</h2><p>I work on what visitors see and on what runs behind it: planning pages, designing the interface, writing server code and putting the site online.</p><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Node.js</li></ul><p>HTML and CSS give a site its shape and style, JavaScript makes it respond, and PHP and Node.js handle data, forms and accounts behind the scenes.</p><p>My experience also covers setting up domains, moving DNS records and troubleshooting servers, so I can help a site after it is built as well as during development.</p></section>
-<section class="panel"><h2>How I work</h2><p><b>Listen.</b> I start by learning what the site needs to do and who will use it.</p><p><b>Plan.</b> I map out the pages and the data before writing code.</p><p><b>Build.</b> I develop the interface and the server side together.</p><p><b>Launch.</b> I put the site online, check it and fix what needs fixing.</p><p>Clear communication matters to me throughout, so you know what is done, what is next and what I need from you.</p></section>
-<section class="panel" id="services"><h2>What I build</h2><p><b>Online stores</b> where customers browse products, view details and place orders.</p><p><b>Business systems</b> such as stock management, to keep records organised.</p><p><b>Delivery websites</b> for shipping and gifts, with clear service information.</p><p><b>Brand sites</b> for personalities and agricultural businesses.</p><p>Whatever the type of site, I aim for clear navigation, layouts that adapt to any screen and pages the owner can rely on.</p></section>
-<section class="panel" id="contact"><h2>Contact me</h2><p>Have a website idea, a system that needs fixing or a role you are hiring for? Send me a message and tell me a little about it.</p><p><a href="mailto:okoyedindu@gmail.com">okoyedindu@gmail.com</a><br><a href="tel:+2349013547678">+234 901 354 7678</a><br><a href="https://wa.me/2349013547678" target="_blank" rel="noopener">WhatsApp me</a></p>
-<form id="form"><input name="name" placeholder="Your name" aria-label="Your name" required><textarea name="msg" rows="3" placeholder="Your message" aria-label="Your message" required></textarea><button class="btn">Open email to send</button></form></section>
-</div></main>
-<div id="track"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="script.js"></script></body></html>
+  <!-- Single shared Three.js canvas: fullscreen in 3D mode, docked into #read-stage-viewport in Read mode -->
+  <canvas id="stage-canvas" role="img" aria-label="Interactive 3D studio figure of Okoye Chimdindu Lawrence"></canvas>
+
+  <!-- Loading HUD -->
+  <div class="stage-loader" id="stage-loader" role="status" aria-live="polite">
+    <div class="loader-pill">
+      <span class="loader-bar"><span class="loader-fill" id="loader-fill"></span></span>
+      <span class="mono-tag" id="loader-text">Loading 3D figure…</span>
+    </div>
+  </div>
+
+  <!-- Static fallback portrait if WebGL or model.glb cannot load -->
+  <div class="stage-fallback" id="stage-fallback" hidden>
+    <img src="cartoon.webp" alt="Portrait of Okoye Chimdindu Lawrence">
+  </div>
+
+  <!-- Shared Top Header (adapts cleanly between 3D Mode and Read Mode) -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" id="brand-home" aria-label="Return to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="10.25" cy="12" r="3.5" stroke="#f7f8f8" stroke-width="1.6"/>
+            <path d="M15.75 8.5V15.5H18.5" stroke="#828fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Okoye Lawrence</span>
+      </button>
+
+      <!-- Center slot in 3D mode: Orbital telemetry -->
+      <div class="telemetry-pill only-3d" aria-live="polite">
+        <span class="mono-tag" id="hud-index">01 / 12</span>
+        <span class="telemetry-divider" aria-hidden="true"></span>
+        <span class="telemetry-title" id="hud-station">Home</span>
+        <span class="telemetry-divider" aria-hidden="true"></span>
+        <span class="mono-tag" id="hud-angle">000°</span>
+      </div>
+
+      <!-- Center slot in Read mode: Section nav -->
+      <nav class="primary-nav only-read" aria-label="Primary navigation">
+        <a href="#read-work">Work</a>
+        <a href="#read-about">About</a>
+        <a href="#read-capabilities">Capabilities</a>
+        <a href="#read-contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="status-pill" title="Available for projects and roles">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Available</span>
+        </span>
+
+        <!-- 3D / Read Mode Switcher -->
+        <div class="mode-switch" role="group" aria-label="View mode">
+          <button type="button" class="mode-btn is-active" data-set-mode="3d" aria-pressed="true">3D</button>
+          <button type="button" class="mode-btn" data-set-mode="read" aria-pressed="false">Read</button>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-sm only-3d" data-jump="contact">Contact</button>
+        <a class="btn btn-primary btn-sm only-read read-cta-desktop" href="#read-contact">Start a project</a>
+
+        <button class="menu-toggle only-read" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav only-read" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#read-work">Work</a>
+      <a href="#read-about">About</a>
+      <a href="#read-capabilities">Capabilities</a>
+      <a href="#read-contact">Contact</a>
+      <a class="btn btn-primary" href="#read-contact">Start a project</a>
+    </nav>
+  </header>
+
+  <!-- ======================================================================
+       MODE A: 3D ORBITAL MODE (DEFAULT)
+       ====================================================================== -->
+  <aside class="orbit-rail only-3d" id="orbit-rail" aria-label="Orbital stations"></aside>
+
+  <main id="orbit-stage" class="only-3d" aria-label="3D orbiting portfolio sections">
+    <!-- 01: Home -->
+    <section class="orbit-panel" id="home" data-label="Home" data-group="home" data-cam="hero">
+      <h1 class="display-xl">Okoye Chimdindu Lawrence</h1>
+      <p class="panel-lead">
+        Full stack web developer based in Nigeria turning ideas from a blank page into live, dependable websites—from interface craft to the server powering it.
+      </p>
+      <dl class="facts-mini">
+        <div>
+          <dt>Education</dt>
+          <dd>B.Sc. CS, FUTO</dd>
+        </div>
+        <div>
+          <dt>Experience</dt>
+          <dd>3 years building</dd>
+        </div>
+        <div>
+          <dt>Core stack</dt>
+          <dd class="mono-inline">JS, PHP, Node.js</dd>
+        </div>
+      </dl>
+      <div class="panel-cta-row">
+        <button type="button" class="btn btn-primary" data-jump="work">
+          Explore work
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-secondary" data-jump="contact">Get in touch</button>
+      </div>
+      <p class="orbit-cue mono-tag">Scroll to revolve · Drag figure to spin 360°</p>
+    </section>
+
+    <!-- 02: About & Education -->
+    <section class="orbit-panel" id="about" data-label="About & FUTO" data-group="about" data-cam="medium">
+      <h2>About &amp; education</h2>
+      <p>
+        I am a web developer based in Nigeria who enjoys taking a concept from a blank page to a live site that feels comfortable on a phone, clear for visitors, and straightforward for owners to manage.
+      </p>
+      <p>
+        I studied <strong>Computer Science at the Federal University of Technology Owerri (FUTO)</strong>, grounding my work in programming fundamentals, problem breakdown, and debugging why software behaves the way it does.
+      </p>
+      <div class="spec-strip">
+        <div class="spec-strip-row">
+          <span class="spec-k">Focus</span>
+          <span class="spec-v">End-to-end delivery: UX, backend, error handling</span>
+        </div>
+        <div class="spec-strip-row">
+          <span class="spec-k">Degree</span>
+          <span class="spec-v">B.Sc. Computer Science — FUTO</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Stack & Infrastructure -->
+    <section class="orbit-panel" id="stack" data-label="Stack & Ops" data-group="about" data-cam="low">
+      <h2>3 years of building</h2>
+      <p>
+        I work across what visitors see and what runs behind the scenes—shaping responsive interfaces, writing server code, and keeping production sites healthy after launch.
+      </p>
+      <div class="token-group">
+        <span class="token">HTML</span>
+        <span class="token">CSS</span>
+        <span class="token">JavaScript</span>
+        <span class="token">PHP</span>
+        <span class="token">Node.js</span>
+      </div>
+      <div class="spec-strip">
+        <div class="spec-strip-row">
+          <span class="spec-k">Frontend</span>
+          <span class="spec-v">HTML, CSS &amp; JavaScript for responsive, fast interfaces</span>
+        </div>
+        <div class="spec-strip-row">
+          <span class="spec-k">Backend</span>
+          <span class="spec-v">PHP &amp; Node.js for accounts, records, and forms</span>
+        </div>
+        <div class="spec-strip-row">
+          <span class="spec-k">Ops</span>
+          <span class="spec-v">Domains, DNS migrations, and server troubleshooting</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: How I Work -->
+    <section class="orbit-panel" id="process" data-label="How I work" data-group="about" data-cam="angle">
+      <h2>How I work</h2>
+      <ol class="process-compact">
+        <li>
+          <span class="mono-tag step-idx">01</span>
+          <div><strong>Listen</strong><span>Learn what the site needs to achieve and who uses it.</span></div>
+        </li>
+        <li>
+          <span class="mono-tag step-idx">02</span>
+          <div><strong>Plan</strong><span>Map pages, user flows, and data before writing code.</span></div>
+        </li>
+        <li>
+          <span class="mono-tag step-idx">03</span>
+          <div><strong>Build</strong><span>Develop the interface and server logic together.</span></div>
+        </li>
+        <li>
+          <span class="mono-tag step-idx">04</span>
+          <div><strong>Launch</strong><span>Deploy live, configure DNS, test, and refine.</span></div>
+        </li>
+      </ol>
+      <p class="panel-footnote">Clear communication at every milestone so you always know what is done and what comes next.</p>
+    </section>
+
+    <!-- 05: What I Build -->
+    <section class="orbit-panel" id="services" data-label="What I build" data-group="services" data-cam="wide">
+      <h2>What I build</h2>
+      <p class="panel-sub">Clear navigation, layouts built for every screen, and reliable backends.</p>
+      <div class="cap-grid">
+        <div class="cap-item">
+          <h3>Online stores</h3>
+          <p>Product catalogs, clear detail views, and smooth ordering on phone or desktop.</p>
+        </div>
+        <div class="cap-item">
+          <h3>Business systems</h3>
+          <p>Inventory and stock tracking tools that keep records organized in one place.</p>
+        </div>
+        <div class="cap-item">
+          <h3>Delivery websites</h3>
+          <p>Shipping and gift delivery sites with clear service info and tracking entry points.</p>
+        </div>
+        <div class="cap-item">
+          <h3>Brand sites</h3>
+          <p>Focused web presence for public personalities and agricultural exporters.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06..11: Six Project Panels injected by script.js before #contact -->
+
+    <!-- 12: Contact -->
+    <section class="orbit-panel" id="contact" data-label="Contact" data-group="contact" data-cam="portrait">
+      <h2>Let’s build together</h2>
+      <p>Have a website idea, a system that needs fixing, or a role you are hiring for? Reach out directly or send a brief.</p>
+      <div class="contact-links">
+        <div class="contact-row">
+          <a href="mailto:okoyedindu@gmail.com">okoyedindu@gmail.com</a>
+          <button type="button" class="copy-btn" data-copy="okoyedindu@gmail.com">Copy</button>
+        </div>
+        <div class="contact-row">
+          <a href="tel:+2349013547678">+234 901 354 7678</a>
+          <a class="wa-pill" href="https://wa.me/2349013547678" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <form class="orbit-form js-contact-form" novalidate>
+        <input name="name" type="text" autocomplete="name" placeholder="Your name" aria-label="Your name" required>
+        <textarea name="msg" rows="3" placeholder="Tell me about your project or role…" aria-label="Your message" required></textarea>
+        <div class="form-row">
+          <button type="submit" class="btn btn-primary">Open email draft</button>
+          <span class="form-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <nav class="hud-dock only-3d" id="hud-dock" aria-label="Portfolio stations">
+    <button type="button" class="step-btn" id="prev-station" aria-label="Previous station" title="Previous station">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <div class="dock-tabs" id="dock-tabs">
+      <span class="dock-pill" id="dock-pill" aria-hidden="true"></span>
+      <button type="button" class="dock-tab is-active" data-jump="home" data-group="home">Home</button>
+      <button type="button" class="dock-tab" data-jump="about" data-group="about">About</button>
+      <button type="button" class="dock-tab" data-jump="services" data-group="services">Services</button>
+      <button type="button" class="dock-tab" data-jump="work" data-group="work">Projects</button>
+      <button type="button" class="dock-tab" data-jump="contact" data-group="contact">Contact</button>
+    </div>
+
+    <button type="button" class="step-btn" id="next-station" aria-label="Next station" title="Next station">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </nav>
+
+  <div id="scroll-track" class="only-3d" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       MODE B: READ MODE (Editorial Split-Stage Layout — 3D Model by the Side)
+       ====================================================================== -->
+  <div id="read-view" class="read-view only-read">
+    <!-- Hero + Docked 3D Studio Stage -->
+    <section class="read-hero" id="read-top">
+      <div class="read-container read-hero-grid">
+        <div class="read-hero-copy">
+          <h1 class="read-hero-title">Okoye Chimdindu Lawrence</h1>
+          <p class="read-hero-lead">
+            Full stack web developer turning ideas from a blank page into live, dependable websites—covering interface design, server architecture, domains, and production deployment.
+          </p>
+          <div class="read-hero-actions">
+            <a class="btn btn-primary" href="#read-work">
+              View selected work
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#read-contact">Get in touch</a>
+          </div>
+
+          <dl class="read-hero-facts">
+            <div class="fact-item">
+              <dt>Location</dt>
+              <dd>Nigeria</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Education</dt>
+              <dd>B.Sc. CS, FUTO</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Experience</dt>
+              <dd>3 years building</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Core stack</dt>
+              <dd class="mono-inline">JS, PHP, Node.js</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="stage-frame" aria-label="Interactive 3D studio stage of Okoye Chimdindu Lawrence">
+          <div class="stage-topbar">
+            <div class="stage-meta">
+              <span class="mono-tag">model.glb</span>
+              <span class="stage-hint">Drag to inspect 360°</span>
+            </div>
+            <div class="mono-tag" id="read-stage-angle">000°</div>
+          </div>
+
+          <div class="stage-viewport" id="read-stage-viewport">
+            <!-- Shared #stage-canvas docks right here when Read mode is active -->
+          </div>
+
+          <div class="stage-controls" role="toolbar" aria-label="3D camera controls">
+            <div class="segmented-control" role="group" aria-label="Camera presets">
+              <button type="button" class="seg-btn is-active" data-read-preset="full" aria-pressed="true">Full body</button>
+              <button type="button" class="seg-btn" data-read-preset="portrait" aria-pressed="false">Portrait</button>
+              <button type="button" class="seg-btn" data-read-preset="angle" aria-pressed="false">3/4 Profile</button>
+            </div>
+            <button type="button" class="orbit-toggle is-active" id="read-orbit-toggle" aria-pressed="true" title="Toggle auto-rotation">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M13.5 8A5.5 5.5 0 1 1 11.7 3.9M13.5 2.5V5.5H10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Orbit</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section class="read-section" id="read-work">
+      <div class="read-container">
+        <div class="read-section-header">
+          <div>
+            <h2>Selected work</h2>
+            <p class="read-section-lead">
+              Production websites and business systems shipped for logistics companies, retail stores, agriculture exporters, and public figures.
+            </p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">All (6)</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="commerce">Stores &amp; Systems</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="delivery">Delivery</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="brand">Brand</button>
+          </div>
+        </div>
+
+        <div class="read-work-grid" id="read-work-featured"></div>
+        <div class="read-work-grid" id="read-work-grid"></div>
+      </div>
+    </section>
+
+    <!-- About & Specs -->
+    <section class="read-section read-section-bordered" id="read-about">
+      <div class="read-container">
+        <div class="read-about-layout">
+          <div class="read-about-narrative">
+            <h2>Built from first sketch to live server</h2>
+            <p>
+              I am a full stack web developer based in Nigeria. I enjoy taking an idea from a blank page to a working website that feels effortless on a phone, clear for visitors, and straightforward for the people who run it.
+            </p>
+            <p>
+              I studied Computer Science at the Federal University of Technology Owerri (FUTO), which gave me a strong foundation in programming, systems thinking, and debugging. Understanding why software behaves the way it does helps me break down unfamiliar problems and pick up new tools quickly.
+            </p>
+            <p>
+              Seeing a project through from start to finish means thinking about the full lifecycle: how a customer finds what they need, how the owner updates records, and how the application handles errors once it is live.
+            </p>
+
+            <h3 class="read-sub-heading">How I work</h3>
+            <ol class="read-process-list">
+              <li>
+                <span class="step-idx mono-tag">01</span>
+                <div>
+                  <strong>Listen</strong>
+                  <p>Learn what the website needs to accomplish, who will use it, and what slows the business down today.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-idx mono-tag">02</span>
+                <div>
+                  <strong>Plan</strong>
+                  <p>Map out the page structure, user flows, and underlying data model before writing code.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-idx mono-tag">03</span>
+                <div>
+                  <strong>Build</strong>
+                  <p>Develop the responsive interface and server-side logic together so data, forms, and UI stay aligned.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-idx mono-tag">04</span>
+                <div>
+                  <strong>Launch</strong>
+                  <p>Configure domains, DNS records, and hosting, verify everything in production, and fix anything that needs attention.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <aside class="spec-panel" aria-label="Technical specifications and background">
+            <div class="spec-row">
+              <span class="spec-label">Frontend</span>
+              <div>
+                <div class="token-group">
+                  <span class="token">HTML</span>
+                  <span class="token">CSS</span>
+                  <span class="token">JavaScript</span>
+                </div>
+                <p class="spec-note">Responsive interfaces shaped for clarity, speed, and reliable mobile ergonomics.</p>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <span class="spec-label">Backend</span>
+              <div>
+                <div class="token-group">
+                  <span class="token">PHP</span>
+                  <span class="token">Node.js</span>
+                </div>
+                <p class="spec-note">Server-side logic handling accounts, inventory data, contact workflows, and forms.</p>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <span class="spec-label">Infrastructure</span>
+              <div>
+                <div class="token-group">
+                  <span class="token">Domains</span>
+                  <span class="token">DNS</span>
+                  <span class="token">Server ops</span>
+                </div>
+                <p class="spec-note">Domain setup, DNS migrations, deployment, and post-launch server troubleshooting.</p>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <span class="spec-label">Education</span>
+              <div>
+                <p class="spec-strong">B.Sc. Computer Science</p>
+                <p class="spec-note">Federal University of Technology Owerri (FUTO)</p>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <span class="spec-label">Track record</span>
+              <div>
+                <p class="spec-strong">3 years of production web development</p>
+                <p class="spec-note">Clear communication throughout every milestone so you always know what is shipped and what is next.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="read-section read-section-bordered" id="read-capabilities">
+      <div class="read-container">
+        <div class="read-section-header">
+          <div>
+            <h2>What I build</h2>
+            <p class="read-section-lead">
+              Every project is structured around clear navigation, layouts that adapt cleanly to any screen, and maintainable code owners can rely on.
+            </p>
+          </div>
+        </div>
+
+        <div class="capabilities-matrix">
+          <article class="capability-cell">
+            <div class="capability-head">
+              <h3>Online stores</h3>
+              <span class="mono-tag">E-commerce</span>
+            </div>
+            <p>Storefronts where customers browse products comfortably on phone or desktop, inspect details, and place orders without friction.</p>
+            <div class="capability-proof"><span>Shipped:</span> <a href="http://genlabs.tr/" target="_blank" rel="noopener">Genlabs</a></div>
+          </article>
+
+          <article class="capability-cell">
+            <div class="capability-head">
+              <h3>Business systems</h3>
+              <span class="mono-tag">Operations</span>
+            </div>
+            <p>Internal tools such as stock and inventory management systems that keep records organized in one place and cut down manual paperwork.</p>
+            <div class="capability-proof"><span>Shipped:</span> <a href="https://jekwusluxuryfashion.com/" target="_blank" rel="noopener">Jekwu’s Luxury Fashion</a></div>
+          </article>
+
+          <article class="capability-cell">
+            <div class="capability-head">
+              <h3>Delivery websites</h3>
+              <span class="mono-tag">Logistics</span>
+            </div>
+            <p>Shipping and gift-delivery sites built around clear service explanations, shipment tracking entry points, and direct customer inquiries.</p>
+            <div class="capability-proof">
+              <span>Shipped:</span>
+              <a href="https://lottegloballog.com/" target="_blank" rel="noopener">Lotte Global Log</a>,
+              <a href="https://carlosdeliveryexpress.com/" target="_blank" rel="noopener">Carlos Delivery Express</a>
+            </div>
+          </article>
+
+          <article class="capability-cell">
+            <div class="capability-head">
+              <h3>Brand sites</h3>
+              <span class="mono-tag">Web presence</span>
+            </div>
+            <p>Focused brand and portfolio websites for public personalities and agricultural exporters, complete with product showcases and waitlists.</p>
+            <div class="capability-proof">
+              <span>Shipped:</span>
+              <a href="https://www.spenagro.com/" target="_blank" rel="noopener">Spenagro</a>,
+              <a href="http://dacqjudge.com/" target="_blank" rel="noopener">Dacq Judge</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="read-section read-section-bordered" id="read-contact">
+      <div class="read-container">
+        <div class="read-contact-layout">
+          <div>
+            <h2>Let’s build something dependable</h2>
+            <p class="read-section-lead">
+              Have a website idea, a business system that needs fixing, or a developer role you are hiring for? Reach out directly or send a brief below.
+            </p>
+
+            <div class="contact-channels">
+              <div class="channel-row">
+                <span class="channel-label">Email</span>
+                <div class="channel-action">
+                  <a href="mailto:okoyedindu@gmail.com">okoyedindu@gmail.com</a>
+                  <button type="button" class="copy-btn" data-copy="okoyedindu@gmail.com">Copy</button>
+                </div>
+              </div>
+              <div class="channel-row">
+                <span class="channel-label">Phone</span>
+                <div class="channel-action">
+                  <a href="tel:+2349013547678">+234 901 354 7678</a>
+                </div>
+              </div>
+              <div class="channel-row">
+                <span class="channel-label">Direct chat</span>
+                <div class="channel-action">
+                  <a class="whatsapp-link" href="https://wa.me/2349013547678" target="_blank" rel="noopener">
+                    Message on WhatsApp
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4.5 11.5L11.5 4.5M6 4.5H11.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form js-contact-form" novalidate>
+            <div class="field">
+              <label for="read-sender-name">Your name</label>
+              <input id="read-sender-name" name="name" type="text" autocomplete="name" placeholder="Adaobi Nwosu" required>
+            </div>
+            <div class="field">
+              <label for="read-project-type">What are you building?</label>
+              <select id="read-project-type" name="type">
+                <option value="Website or online store">Website or online store</option>
+                <option value="Business or stock system">Business or stock system</option>
+                <option value="Fix or upgrade an existing site">Fix or upgrade an existing site</option>
+                <option value="Developer role or contract">Developer role or contract</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="read-sender-msg">Project details</label>
+              <textarea id="read-sender-msg" name="msg" rows="4" placeholder="Tell me about the goal, timeline, or problem you want to solve." required></textarea>
+            </div>
+            <div class="form-row">
+              <button class="btn btn-primary" type="submit">Open email draft</button>
+              <span class="form-status" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="read-container footer-inner">
+        <p>© <span id="year">2026</span> Okoye Chimdindu Lawrence. Full stack web developer.</p>
+        <div class="footer-links">
+          <a href="#read-work">Work</a>
+          <a href="#read-about">About</a>
+          <a href="#read-capabilities">Capabilities</a>
+          <a href="#read-top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
